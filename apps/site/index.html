@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>essaim — one gateway for a company's AI traffic</title>
+  <meta name="description" content="An OpenAI-compatible gateway. Personal data becomes tokens before a model is chosen, each prompt goes to the lightest model that can answer, and a vendor outage falls through to the next.">
+  <meta name="theme-color" content="#06080d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath fill='none' stroke='%23dfe7ff' stroke-width='5' d='M20 3l15 8.7v22.6L20 43 5 34.3V11.7z'/%3E%3Ccircle cx='20' cy='23' r='5' fill='%23dfe7ff'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://toni-bobocel.github.io/essaim/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="essaim">
+  <meta property="og:description" content="One gateway for a company's AI traffic: redaction before routing, the lightest model that can answer, and fallback when a vendor is down.">
+  <meta property="og:url" content="https://toni-bobocel.github.io/essaim/">
+  <meta property="og:image" content="https://toni-bobocel.github.io/essaim/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <p class="loader__count">0%</p>
+    <canvas class="loader__mark"></canvas>
+  </div>
+  <canvas class="stage" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="ui">
+    <header class="hud hud--top">
+      <nav class="nav" aria-label="Sections">
+        <a class="nav__link" href="#index" data-go="0"><span class="roll">Index</span></a>
+        <a class="nav__link" href="#flow" data-go="1"><span class="roll" data-fr="Parcours">Flow</span></a>
+        <a class="nav__link" href="#models" data-go="2"><span class="roll" data-fr="Modèles">Models</span></a>
+        <a class="nav__link" href="#vault" data-go="3"><span class="roll" data-fr="Coffre">Vault</span></a>
+        <span class="orbit" aria-hidden="true"><span class="orbit__line"></span><span class="orbit__trail"></span><i class="orbit__sat"></i></span>
+      </nav>
+      <button class="menu-btn hud__btn" type="button" aria-expanded="false"><span class="roll">Menu</span></button>
+
+      <a class="emblem" href="#index" data-go="0" aria-label="Back to index">
+        <svg viewBox="0 0 40 46">
+          <title>essaim</title>
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbfcff"/><stop offset=".42" stop-color="#97a3bd"/>
+              <stop offset=".5" stop-color="#323a4c"/><stop offset=".62" stop-color="#d3dbee"/>
+              <stop offset="1" stop-color="#66718a"/>
+            </linearGradient>
+          </defs>
+          <path fill="none" stroke="url(#metal)" stroke-width="4" d="M20 3l15 8.7v22.6L20 43 5 34.3V11.7z"/>
+          <circle cx="20" cy="23" r="5" fill="url(#metal)"/>
+        </svg>
+        <span class="emblem__sheen"></span>
+      </a>
+
+      <div class="hud__right">
+        <button class="lang hud__btn" type="button" aria-label="Passer en français"><span class="roll lang__on">EN</span><span class="dim">/</span><span class="roll lang__off">FR</span></button>
+        <a class="hud__btn" href="https://github.com/toni-bobocel/essaim" target="_blank" rel="noopener"><span class="roll">Source ↗</span></a>
+      </div>
+    </header>
+
+    <div class="menu" aria-hidden="true">
+      <nav class="menu__nav">
+        <a class="menu__link" href="#index" data-go="0"><span class="menu__label">Index</span></a>
+        <a class="menu__link" href="#flow" data-go="1"><span class="menu__label" data-fr="Parcours">Flow</span></a>
+        <a class="menu__link" href="#models" data-go="2"><span class="menu__label" data-fr="Modèles">Models</span></a>
+        <a class="menu__link" href="#vault" data-go="3"><span class="menu__label" data-fr="Coffre">Vault</span></a>
+      </nav>
+      <div class="menu__foot">
+        <p class="meta">Toni Bobocel</p>
+        <div class="menu__social">
+          <a href="https://github.com/toni-bobocel/essaim" target="_blank" rel="noopener">Source ↗</a>
+          <a href="https://github.com/toni-bobocel/essaim/tree/main/docs/adr" target="_blank" rel="noopener" data-fr="Décisions ↗">Decisions ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <main class="panels">
+      <section class="panel panel--index" id="index" aria-label="Index">
+        <div class="hero__side" data-reveal>
+          <p class="hero__lead" data-fr="Une seule passerelle pour tout le trafic IA d'une entreprise. Les équipes gardent leur SDK OpenAI et changent une URL ; chaque prompt passe ensuite par le même essaim.">One gateway for all of a company's AI traffic. Teams keep their OpenAI SDK and change one URL; from then on every prompt goes through the same swarm.</p>
+          <code class="hero__code">base_url = "https://essaim.internal/v1"</code>
+        </div>
+        <h1 class="hero__title" data-reveal>
+          <span class="hero__line" data-fr="Chaque prompt">Every prompt</span>
+          <span class="hero__line" data-fr="par un essaim.">through one swarm.</span>
+        </h1>
+        <img class="fallback-img fallback-img--hero" src="img/hero.webp" alt="">
+      </section>
+
+      <section class="panel panel--work" id="flow" aria-label="Flow" aria-hidden="true">
+        <div class="ledger">
+          <div class="ledger__inner"></div>
+        </div>
+        <img class="fallback-img fallback-img--work" src="img/step-key.webp" alt="">
+      </section>
+
+      <section class="panel panel--stack" id="models" aria-label="Models" aria-hidden="true">
+        <img class="fallback-img fallback-img--stack" src="img/towers.webp" alt="">
+        <div class="callout" aria-live="polite">
+          <span class="callout__line"></span><i class="callout__dot"></i>
+          <div class="callout__card">
+            <p class="callout__name meta"></p>
+            <h2 class="callout__title">mistral-small</h2>
+            <p class="callout__text"></p>
+            <p class="callout__tech meta"></p>
+          </div>
+        </div>
+        <div class="domains" data-reveal>
+          <p class="domains__hint meta"><span class="hint--fine" data-fr="Survoler une tour">Hover a tower</span><span class="hint--touch" data-fr="Toucher une tour">Tap a tower</span></p>
+          <ol class="domains__list"></ol>
+        </div>
+      </section>
+
+      <section class="panel panel--about" id="vault" aria-label="Vault" aria-hidden="true">
+        <div class="about">
+          <div class="about__photo" data-reveal>
+            <img class="fallback-img fallback-img--about" src="img/vault.webp" alt="">
+            <div class="about__photo-meta meta"><span class="dim" data-fr="Bouger pour remuer, maintenir pour percer">Move to stir, hold to punch</span></div>
+          </div>
+          <div class="bento">
+            <article class="card card--about" data-reveal>
+              <p class="card__kicker meta" data-scramble data-fr="Masqué avant le routage">Redacted before routing</p>
+              <p class="card__lead vault__prompt"></p>
+            </article>
+            <dl class="card card--facts meta" data-reveal>
+              <div><dt data-fr="Repéré">Caught</dt><dd data-fr="E-mail, téléphone, IBAN, carte, NIR, IPv4">Email, phone, IBAN, card, NIR, IPv4</dd></div>
+              <div><dt data-fr="Vérifié">Checked</dt><dd>Luhn, IBAN mod 97, NIR</dd></div>
+              <div><dt data-fr="Par équipe">Per team</dt><dd data-fr="masquer, bloquer, laisser">redact, block, off</dd></div>
+              <div><dt data-fr="Pas encore">Not yet</dt><dd data-fr="Noms, adresses en texte libre">Names, free-text addresses</dd></div>
+            </dl>
+            <div class="card card--links" data-reveal>
+              <p class="card__label meta"><span data-fr="Lire">Read</span></p>
+              <div class="card__chips">
+                <a class="link-chip" href="https://github.com/toni-bobocel/essaim" target="_blank" rel="noopener">Source <span class="link-chip__arrow">↗</span></a>
+                <a class="link-chip" href="https://github.com/toni-bobocel/essaim/tree/main/docs/adr" target="_blank" rel="noopener"><span data-fr="Décisions">Decisions</span> <span class="link-chip__arrow">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="about__foot meta" data-reveal>Toni Bobocel</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__circle"></span></div>
+    <div class="cursor__point"><span class="cursor__dot"></span></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

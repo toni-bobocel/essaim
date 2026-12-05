@@ -30,6 +30,9 @@
       },
       "suspicious": {
         "noConsole": "error"
+      },
+      "complexity": {
+        "noImportantStyles": "off"
       }
     }
   },
