@@ -1,4 +1,4 @@
-# Essaim
+# essaim
 
 A gateway for a company's LLM traffic. Teams keep their OpenAI SDK and
 change one base URL; from then on every prompt passes the same box, where it is:
@@ -14,15 +14,13 @@ change one base URL; from then on every prompt passes the same box, where it is:
 [Decisions](docs/adr) ·
 [Gateway tests](apps/gateway/test/gateway.test.ts)
 
-![Essaim](docs/img/panel.jpg)
-
-![Live traffic](docs/img/live.jpg)
+![The showcase, index](docs/img/index.jpg)
 
 ## Why it exists
 
 Three conversations happen in every company that ships LLM features:
 
-| Who        | Worry                                                      | Essaim's answer                                                                          |
+| Who        | Worry                                                      | Essaim's answer                                                                              |
 | ---------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | DPO / CISO | Customer data sent to a US vendor                          | Redaction before routing, per-team residency (`eu`, `on-prem`), or a hard `422`              |
 | CFO        | An AI bill nobody can explain                              | One ledger row per request, grouped by team, feature, model or tier; `402` at the budget     |
@@ -83,7 +81,7 @@ container for the on-prem tier.
 6. **Restore and record.** Tokens are put back, including tokens split across
    SSE chunks. One ledger row is written in integer micro-dollars.
 
-![Routing](docs/img/route.jpg)
+![Each step of a request, with a link to its code](docs/img/flow.jpg)
 
 ## Trade-offs I took on purpose
 
@@ -102,16 +100,16 @@ container for the on-prem tier.
 - **Text only.** Tools, vision and prompt caching differ per vendor; each
   needs an explicit answer for what happens on fallback before it is exposed.
 
-![Ledger](docs/img/ledger.jpg)
+![One tower per model in the example config](docs/img/models.jpg)
 
-![Control room](docs/img/control.jpg)
+![The vault: values become tokens, then come back](docs/img/vault.jpg)
 
 ## Layout
 
 ```
 apps/
   gateway/    hono service, vendor adapters, routing, ledger, tests
-  site/       showcase (GitHub Pages); its routing panel imports classify()
+  site/       showcase (GitHub Pages): one particle cloud that redraws itself per screen
 packages/
   pii/        detectors, checksums, vault, streaming restorer
 docs/adr/     architecture decision records
@@ -119,6 +117,20 @@ docs/adr/     architecture decision records
 
 The example prices in `essaim.example.json` are illustrative. Check each
 vendor's current pricing before trusting a budget.
+
+## The showcase
+
+`apps/site` is a single three.js particle cloud that re-forms for each of its
+four screens: the swarm converging on one cell, a capture for each step of a
+request, one tower per model, and the vault. Nothing in it is a screenshot
+or a render; `apps/site/scripts/draw.py` draws every picture the particles
+are sampled from, and writes the tower boxes the models screen lights up. It
+started life as my previous portfolio, and the engine was worth keeping.
+
+```sh
+pnpm --filter @essaim/site dev
+python apps/site/scripts/draw.py   # after changing a model or a step
+```
 
 ## License
 
