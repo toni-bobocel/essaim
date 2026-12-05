@@ -15,7 +15,7 @@ natively.
 
 ## Decision
 
-Switchyard exposes `POST /v1/chat/completions` in that shape. Adopting it is
+Essaim exposes `POST /v1/chat/completions` in that shape. Adopting it is
 a base URL and an API key change. `model` accepts a concrete model name, a
 tier (`fast`, `balanced`, `reasoning`), or `auto`.
 
@@ -28,5 +28,5 @@ Anthropic's event names or stop reasons.
 - Features that only one vendor has (tool use, vision, prompt caching) are
   not exposed yet. Each one needs a deliberate decision about what happens
   when the request falls back to a vendor without it.
-- Responses carry `x-switchyard-*` headers (model, tier, cost, redactions,
+- Responses carry `x-essaim-*` headers (model, tier, cost, redactions,
   fallbacks) so callers can see the routing without a dashboard.

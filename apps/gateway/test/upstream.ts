@@ -6,10 +6,10 @@ import { Ledger } from '../src/finops/ledger.js'
 const hash = (key: string) => createHash('sha256').update(key).digest('hex')
 
 export const KEYS = {
-  support: 'sy_support',
-  growth: 'sy_growth',
-  legal: 'sy_legal',
-  finance: 'sy_finance',
+  support: 'es_support',
+  growth: 'es_growth',
+  legal: 'es_legal',
+  finance: 'es_finance',
 }
 
 export const config = parseConfig({

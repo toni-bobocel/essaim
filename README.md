@@ -1,4 +1,4 @@
-# Switchyard
+# Essaim
 
 A gateway for a company's LLM traffic. Teams keep their OpenAI SDK and
 change one base URL; from then on every prompt passes the same box, where it is:
@@ -10,11 +10,11 @@ change one base URL; from then on every prompt passes the same box, where it is:
 - **accounted** for, to the micro-dollar, against a team and a feature, with
   a monthly budget enforced before the call.
 
-[Showcase](https://toni-bobocel.github.io/switchyard/) ·
+[Showcase](https://toni-bobocel.github.io/essaim/) ·
 [Decisions](docs/adr) ·
 [Gateway tests](apps/gateway/test/gateway.test.ts)
 
-![Switchyard](docs/img/panel.jpg)
+![Essaim](docs/img/panel.jpg)
 
 ![Live traffic](docs/img/live.jpg)
 
@@ -22,7 +22,7 @@ change one base URL; from then on every prompt passes the same box, where it is:
 
 Three conversations happen in every company that ships LLM features:
 
-| Who        | Worry                                                      | Switchyard's answer                                                                          |
+| Who        | Worry                                                      | Essaim's answer                                                                          |
 | ---------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | DPO / CISO | Customer data sent to a US vendor                          | Redaction before routing, per-team residency (`eu`, `on-prem`), or a hard `422`              |
 | CFO        | An AI bill nobody can explain                              | One ledger row per request, grouped by team, feature, model or tier; `402` at the budget     |
@@ -33,14 +33,14 @@ Three conversations happen in every company that ships LLM features:
 ```sh
 cp .env.example .env               # vendor keys
 pnpm install && pnpm build
-pnpm --filter @switchyard/gateway keygen   # issue a team key, paste the hash in the config
-SWITCHYARD_CONFIG=switchyard.example.json pnpm --filter @switchyard/gateway start
+pnpm --filter @essaim/gateway keygen   # issue a team key, paste the hash in the config
+ESSAIM_CONFIG=essaim.example.json pnpm --filter @essaim/gateway start
 ```
 
 ```sh
 curl localhost:8080/v1/chat/completions \
-  -H "authorization: Bearer sy_demo_support" \
-  -H "x-switchyard-feature: ticket-triage" \
+  -H "authorization: Bearer es_demo_support" \
+  -H "x-essaim-feature: ticket-triage" \
   -d '{"model":"auto","messages":[{"role":"user","content":"Classify: I was charged twice"}]}'
 ```
 
@@ -48,18 +48,18 @@ curl localhost:8080/v1/chat/completions \
 from the config. Every answer says what happened:
 
 ```
-x-switchyard-tier: fast
-x-switchyard-model: mistral-small
-x-switchyard-route: score -2; -2 triage task
-x-switchyard-redactions: 0
-x-switchyard-fallbacks: 0
-x-switchyard-cost-micros: 24
+x-essaim-tier: fast
+x-essaim-model: mistral-small
+x-essaim-route: score -2; -2 triage task
+x-essaim-redactions: 0
+x-essaim-fallbacks: 0
+x-essaim-cost-micros: 24
 ```
 
 Spend, for the calling team, or for everyone with an admin key:
 
 ```sh
-curl "localhost:8080/v1/usage?group_by=feature" -H "authorization: Bearer sy_demo_platform"
+curl "localhost:8080/v1/usage?group_by=feature" -H "authorization: Bearer es_demo_platform"
 ```
 
 With Docker: `docker compose up --build` starts the gateway and an Ollama
@@ -70,7 +70,7 @@ container for the on-prem tier.
 1. **Key → team.** Keys are compared by SHA-256 in constant time; the config
    holds hashes only and can live in a repo.
 2. **Budget.** Month-to-date spend from the ledger. Over the limit: `402`.
-3. **Redaction.** `@switchyard/pii` finds values, checksums the structured
+3. **Redaction.** `@essaim/pii` finds values, checksums the structured
    ones (Luhn, IBAN mod 97, NIR key) and swaps each for a stable token. Policy
    per team: `redact`, `block`, `off`.
 4. **Routing.** `classify()` scores the prompt from free signals (length,
@@ -117,7 +117,7 @@ packages/
 docs/adr/     architecture decision records
 ```
 
-The example prices in `switchyard.example.json` are illustrative. Check each
+The example prices in `essaim.example.json` are illustrative. Check each
 vendor's current pricing before trusting a budget.
 
 ## License

@@ -28,7 +28,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - name: example config is valid
-        run: node -e "import('./apps/gateway/dist/config.js').then(m => m.loadConfig('switchyard.example.json'))"
+        run: node -e "import('./apps/gateway/dist/config.js').then(m => m.loadConfig('essaim.example.json'))"
 
   image:
     runs-on: ubuntu-latest
@@ -40,13 +40,13 @@ jobs:
           context: .
           file: apps/gateway/Dockerfile
           load: true
-          tags: switchyard:ci
+          tags: essaim:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: boots and answers health checks
         run: |
-          docker run -d --name sy -p 8080:8080 \
-            -v "$PWD/switchyard.example.json:/etc/switchyard/switchyard.json:ro" switchyard:ci
+          docker run -d --name es -p 8080:8080 \
+            -v "$PWD/essaim.example.json:/etc/essaim/essaim.json:ro" essaim:ci
           for i in $(seq 1 20); do curl -sf localhost:8080/healthz && exit 0; sleep 0.5; done
-          docker logs sy
+          docker logs es
           exit 1

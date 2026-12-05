@@ -9,7 +9,7 @@ const HARD =
 describe('auth', () => {
   it('rejects unknown keys before anything else happens', async () => {
     const t = boot()
-    const res = await t.chat('sy_nope', t.ask('hi'))
+    const res = await t.chat('es_nope', t.ask('hi'))
     expect(res.status).toBe(401)
     expect(t.calls).toEqual([])
   })
@@ -34,7 +34,7 @@ describe('personal data', () => {
     expect(upstream).toContain('⟦EMAIL_1⟧')
     expect(upstream).toContain('⟦IBAN_1⟧')
     expect(answer.choices[0].message.content).toBe('Done, I emailed jeanne.martin@acme.fr.')
-    expect(res.headers.get('x-switchyard-redactions')).toBe('2')
+    expect(res.headers.get('x-essaim-redactions')).toBe('2')
   })
 
   it('refuses outright for teams on the block policy', async () => {
@@ -51,17 +51,17 @@ describe('routing', () => {
     const t = boot()
     const easy = await t.chat(KEYS.finance, t.ask(TRIAGE))
     const hard = await t.chat(KEYS.finance, t.ask(HARD))
-    expect(easy.headers.get('x-switchyard-tier')).toBe('fast')
-    expect(easy.headers.get('x-switchyard-model')).toBe('mistral-small')
-    expect(hard.headers.get('x-switchyard-tier')).toBe('reasoning')
-    expect(hard.headers.get('x-switchyard-model')).toBe('claude-opus')
+    expect(easy.headers.get('x-essaim-tier')).toBe('fast')
+    expect(easy.headers.get('x-essaim-model')).toBe('mistral-small')
+    expect(hard.headers.get('x-essaim-tier')).toBe('reasoning')
+    expect(hard.headers.get('x-essaim-model')).toBe('claude-opus')
     expect(t.calls.map((c) => c.body.model)).toEqual(['mistral-small-latest', 'claude-opus-5-5'])
   })
 
   it('keeps an EU-only team inside the EU even for hard questions', async () => {
     const t = boot()
     const res = await t.chat(KEYS.support, t.ask(HARD))
-    expect(res.headers.get('x-switchyard-model')).toBe('mistral-large')
+    expect(res.headers.get('x-essaim-model')).toBe('mistral-large')
     expect(t.calls.every((c) => c.host === 'mistral.test')).toBe(true)
   })
 
@@ -95,8 +95,8 @@ describe('fallback', () => {
     t.handlers['anthropic.test'] = () => reply.status(529)
     const res = await t.chat(KEYS.finance, { model: 'balanced', ...t.ask('hello') })
     expect(res.status).toBe(200)
-    expect(res.headers.get('x-switchyard-model')).toBe('mistral-large')
-    expect(res.headers.get('x-switchyard-fallbacks')).toBe('1')
+    expect(res.headers.get('x-essaim-model')).toBe('mistral-large')
+    expect(res.headers.get('x-essaim-fallbacks')).toBe('1')
   })
 
   it('stops calling a vendor once its breaker opens, and probes again after the cooldown', async () => {
@@ -111,7 +111,7 @@ describe('fallback', () => {
     t.advance(30_000)
     t.handlers['anthropic.test'] = () => reply.anthropic('back')
     const res = await t.chat(KEYS.finance, { model: 'balanced', ...t.ask('hello') })
-    expect(res.headers.get('x-switchyard-model')).toBe('claude-sonnet')
+    expect(res.headers.get('x-essaim-model')).toBe('claude-sonnet')
   })
 
   it('does not retry a request the vendor rejected as malformed', async () => {
@@ -129,10 +129,10 @@ describe('finops', () => {
     const res = await t.chat(
       KEYS.finance,
       { model: 'claude-sonnet', ...t.ask('hi') },
-      { 'x-switchyard-feature': 'invoice-ocr' },
+      { 'x-essaim-feature': 'invoice-ocr' },
     )
     // 120 in × $3/M + 40 out × $15/M = 360 + 600 µ$
-    expect(res.headers.get('x-switchyard-cost-micros')).toBe('960')
+    expect(res.headers.get('x-essaim-cost-micros')).toBe('960')
 
     const usage = await t.app.request('/v1/usage?group_by=feature', {
       headers: { authorization: `Bearer ${KEYS.finance}` },

@@ -1,5 +1,5 @@
 {
-  "name": "@switchyard/gateway",
+  "name": "@essaim/gateway",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
-    "@switchyard/pii": "workspace:*",
+    "@essaim/pii": "workspace:*",
     "hono": "^4.13.21",
     "zod": "^4.6.7"
   },

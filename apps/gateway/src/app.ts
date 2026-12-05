@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { streamRestorer, Vault } from '@switchyard/pii'
+import { streamRestorer, Vault } from '@essaim/pii'
 import { Hono } from 'hono'
 import { streamSSE } from 'hono/streaming'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
@@ -82,13 +82,13 @@ export function createApp({
   app.onError((err, c) => {
     if (err instanceof ApiError) {
       return c.json(
-        { error: { message: err.message, type: 'switchyard_error', code: err.code } },
+        { error: { message: err.message, type: 'essaim_error', code: err.code } },
         err.status,
       )
     }
     if (err instanceof NoRoute) {
       return c.json(
-        { error: { message: err.message, type: 'switchyard_error', code: 'no_route' } },
+        { error: { message: err.message, type: 'essaim_error', code: 'no_route' } },
         503,
       )
     }
@@ -106,7 +106,7 @@ export function createApp({
     }
     process.stderr.write(`${c.get('requestId')} ${err.stack ?? err}\n`)
     return c.json(
-      { error: { message: 'internal error', type: 'switchyard_error', code: null } },
+      { error: { message: 'internal error', type: 'essaim_error', code: null } },
       500,
     )
   })
@@ -128,9 +128,9 @@ export function createApp({
     if (!team) throw new ApiError(401, 'invalid_api_key', 'unknown team')
     const body = completionBody.parse(await c.req.json())
 
-    const feature = c.req.header('x-switchyard-feature') ?? 'untagged'
+    const feature = c.req.header('x-essaim-feature') ?? 'untagged'
     if (!FEATURE.test(feature))
-      throw new ApiError(400, 'bad_feature', 'x-switchyard-feature must be a slug')
+      throw new ApiError(400, 'bad_feature', 'x-essaim-feature must be a slug')
 
     const month = monthOf(new Date(started))
     if (ledger.spentMicros(teamName, month) >= team.budgetUsd * 1_000_000) {
@@ -199,14 +199,14 @@ export function createApp({
     }
 
     const routed = (cand: Candidate, fallbacks: number) => {
-      c.header('x-switchyard-tier', tier)
-      c.header('x-switchyard-model', cand.name)
-      c.header('x-switchyard-redactions', String(vault.size))
-      c.header('x-switchyard-fallbacks', String(fallbacks))
-      c.header('x-switchyard-route', reasons.join('; ') || 'pinned')
+      c.header('x-essaim-tier', tier)
+      c.header('x-essaim-model', cand.name)
+      c.header('x-essaim-redactions', String(vault.size))
+      c.header('x-essaim-fallbacks', String(fallbacks))
+      c.header('x-essaim-route', reasons.join('; ') || 'pinned')
     }
 
-    const id = `chatcmpl-sy-${c.get('requestId')}`
+    const id = `chatcmpl-es-${c.get('requestId')}`
     const created = Math.floor(now() / 1000)
 
     if (!body.stream) {
@@ -215,7 +215,7 @@ export function createApp({
       )
       const cost = record(candidate, value.usage, 200, skipped.length, false)
       routed(candidate, skipped.length)
-      c.header('x-switchyard-cost-micros', String(cost))
+      c.header('x-essaim-cost-micros', String(cost))
       return c.json({
         id,
         object: 'chat.completion',

@@ -1,4 +1,4 @@
-name: switchyard
+name: essaim
 
 services:
   gateway:
@@ -6,8 +6,8 @@ services:
     ports: ["8080:8080"]
     env_file: [{ path: .env, required: false }]
     volumes:
-      - ./switchyard.example.json:/etc/switchyard/switchyard.json:ro
-      - ledger:/var/lib/switchyard
+      - ./essaim.example.json:/etc/essaim/essaim.json:ro
+      - ledger:/var/lib/essaim
 
   # The on-prem tier. Pull a model once: docker compose exec ollama ollama pull qwen3:14b
   ollama:

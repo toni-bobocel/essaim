@@ -19,7 +19,7 @@ them, and its decisions cannot be explained.
 `classify()` scores free signals: context length, reasoning cues, triage
 cues, code or stack traces, conversation depth, requested answer length.
 The score maps to `fast`, `balanced` or `reasoning`. Every point is listed
-in the `x-switchyard-route` response header.
+in the `x-essaim-route` response header.
 
 Callers who know better pass a tier or a model name, and win.
 
