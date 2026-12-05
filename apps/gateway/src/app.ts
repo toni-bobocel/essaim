@@ -105,10 +105,7 @@ export function createApp({
       )
     }
     process.stderr.write(`${c.get('requestId')} ${err.stack ?? err}\n`)
-    return c.json(
-      { error: { message: 'internal error', type: 'essaim_error', code: null } },
-      500,
-    )
+    return c.json({ error: { message: 'internal error', type: 'essaim_error', code: null } }, 500)
   })
 
   app.get('/healthz', (c) => c.json({ ok: true, breakers: breakers.snapshot() }))
