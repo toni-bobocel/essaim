@@ -223,14 +223,14 @@ importers:
   apps/site:
     dependencies:
       '@fontsource-variable/hubot-sans':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/mona-sans':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/tiny5':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.2
+        version: 5.3.2
       gsap:
         specifier: ^3.15.1
         version: 3.15.1
@@ -475,14 +475,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/hubot-sans@5.3.0':
-    resolution: {integrity: sha512-iFwlxVR7VgQ73VC6CwWwr389wYSNBPpiG8R91kPqRObtxuO3RBpRkwjlGBMtOBgLfpfOGLNSF/EOJvG9QLVKlA==}
+  '@fontsource-variable/hubot-sans@5.3.1':
+    resolution: {integrity: sha512-YXrUUXankdrS6Ggq5TbBtOGALIBrScgJEEnTQ8IvSjJytpkhucO3AGzYg2nax/1UKaVYDtOmCGT6Ub8DaqN3Yg==}
 
-  '@fontsource-variable/mona-sans@5.3.0':
-    resolution: {integrity: sha512-PkxRB3KI4z9Gjpk7vVqgO3GMSyQuOIIj4TaRDbvbcDj8SzWwI38jvLTQxJM/cTRorhcT7h8qjcllR+qjRtM/Fg==}
+  '@fontsource-variable/mona-sans@5.3.1':
+    resolution: {integrity: sha512-pPgji4uOmY32JI9zfn8C0mo/l6M0BohPoUkBzE7ZjrkEogAOYzNEBTCBNOnz7Jk2I+qtypDtuYIID+AQ34H87Q==}
 
-  '@fontsource/tiny5@5.3.0':
-    resolution: {integrity: sha512-29H01ByMRs6uiLeOoBnZLedf0dR3pF5A53cIBzhp1/Y6Bu5D0t5selTb4TWs3ENoc/OK71rOed5xAdvBywe4aQ==}
+  '@fontsource/tiny5@5.3.2':
+    resolution: {integrity: sha512-akrPmsSpBjetNu3RWP8px3c03xYgyHraJiDibDh72e/NCEATYOIhQNjUWPkISHUJcngRIgK/LwfZGqxersq1zw==}
 
   '@hono/node-server@2.1.11':
     resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
@@ -1198,11 +1198,11 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/hubot-sans@5.3.0': {}
+  '@fontsource-variable/hubot-sans@5.3.1': {}
 
-  '@fontsource-variable/mona-sans@5.3.0': {}
+  '@fontsource-variable/mona-sans@5.3.1': {}
 
-  '@fontsource/tiny5@5.3.0': {}
+  '@fontsource/tiny5@5.3.2': {}
 
   '@hono/node-server@2.1.11(hono@4.13.21)':
     dependencies:
